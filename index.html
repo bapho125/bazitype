@@ -622,12 +622,11 @@ $("#f").addEventListener("submit",async e=>{
       '<h4>At the end of the month, ask yourself</h4><p>'+esc(MONTH_Q[r.top])+'</p>'+
       '<div class="tick"><span>I did it</span><span>Partly</span><span>Not this month — useful to know too</span></div><div class="lineout"></div>'+
     '</div>'+
-    '<button type="button" class="buy" id="notify"><span>Tell me when it\'s ready</span><span class="price">'+NOTEBOOK_PRICE+'</span></button><p class="buy-note" id="notifynote" aria-live="polite"></p>'+
+    '<a class="buy" id="notify" href="'+NOTEBOOK_URL+'?wanted=true&amp;from=site-'+t.n+'" target="_blank" rel="noopener"><span>Get the 2027 planner — all 50 patterns, PDF</span><span class="price">'+NOTEBOOK_PRICE+'</span></a><p class="buy-note" id="notifynote">Instant download via Gumroad. Your page inside is pattern #'+t.n+'.</p>'+
     '<div class="honest">Made for your chart by a fixed set of rules (no AI writing on the spot), checked by us. Ideas to try and questions to ask — not instructions, not predictions.</div>';
   out.appendChild(of);
-  /* 手帳はまだ売らない：押された数だけ数える（外へは飛ばさない） */
-  $("#notify").addEventListener("click",()=>{ sendEvent("notebook",{type:t.n,once:1});
-    $("#notifynote").textContent="Thank you — noted. The notebook isn't ready yet. We don't take your contact details, so it will appear right here when it is."; });
+  /* 手帳（Gumroad・2026-11-29 公開）：押された数を数えてから Gumroad へ */
+  $("#notify").addEventListener("click",()=>{ sendEvent("notebook",{type:t.n,once:1}); });
 
   /* ⑨ メール */
   const ml=document.createElement("section"); ml.className="sheet reveal";
