@@ -2,8 +2,8 @@
 // 数え方の正：research_notes/占いシンガポール/中身_癖の型/数え方.md と kuse.py（同じ結果になることを Node で確かめる：同じフォルダの kuse_js_check.py）
 // 手帳の見本の月の表：同じフォルダの 手帳の組み立て.md と kuse.py の techo()
 
-// 手帳の売り場（Gumroad ができたら差し替える・仮）
-const NOTEBOOK_URL = "https://REPLACE.gumroad.com/l/bazitype-2027";
+// 手帳の売り場（Gumroad・2026-11-29 公開）
+const NOTEBOOK_URL = "https://nakamurawave3.gumroad.com/l/bazitype-2027";
 const NOTEBOOK_PRICE = "US$12";
 
 const STEMS = ["Jia","Yi","Bing","Ding","Wu","Ji","Geng","Xin","Ren","Gui"];
