@@ -3,7 +3,7 @@
 // 手帳の見本の月の表：同じフォルダの 手帳の組み立て.md と kuse.py の techo()
 
 // 手帳の売り場（Gumroad・2026-11-29 公開）
-const NOTEBOOK_URL = "https://nakamurawave3.gumroad.com/l/bazitype-2027";
+const NOTEBOOK_URL = "https://bazitype.gumroad.com/l/bazitype-2027";
 const NOTEBOOK_PRICE = "US$12";
 
 const STEMS = ["Jia","Yi","Bing","Ding","Wu","Ji","Geng","Xin","Ren","Gui"];
