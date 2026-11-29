@@ -312,7 +312,7 @@ footer{margin:40px 0 50px;font:.76rem/1.7 var(--gothic);color:var(--mist);border
   </footer>
 </div>
 
-<script src="calc.js?v=20261129b"></script>
+<script src="calc.js?v=20261129b"></script><!-- 2026-11-29 19時：手帳の言葉を「50型全部入り・#N があなた」に・相談窓口に米英・相性（近日公開）を手帳の後ろへ -->
 <script src="types.js"></script>
 <script src="events.js"></script>
 <script>
@@ -590,7 +590,7 @@ $("#f").addEventListener("submit",async e=>{
 
   /* 重い人への一言（番号は SOS 公式の案内 PDF で確かめた：2026-11-10） */
   const hv=document.createElement("p"); hv.className="heavy";
-  hv.innerHTML='<b>If this feels heavier than a habit, talk to someone.</b> A chart can help you notice a pattern; it can\'t listen the way a person can. In Singapore, Samaritans of Singapore (SOS) is there 24 hours: call <a href="tel:1767">1767</a> or WhatsApp <a href="https://wa.me/6591511767" target="_blank" rel="noopener">9151 1767</a>.';
+  hv.innerHTML='<b>If this feels heavier than a habit, talk to someone.</b> A chart can help you notice a pattern; it can\'t listen the way a person can. In Singapore, Samaritans of Singapore (SOS) is there 24 hours: call <a href="tel:1767">1767</a> or WhatsApp <a href="https://wa.me/6591511767" target="_blank" rel="noopener">9151 1767</a>. In the US, call or text <a href="tel:988">988</a>; in the UK and Ireland, Samaritans on <a href="tel:116123">116 123</a>; elsewhere, <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.';
   out.appendChild(hv);
 
   /* ⑥ 共有 */
@@ -602,7 +602,7 @@ $("#f").addEventListener("submit",async e=>{
   const pr=document.createElement("section"); pr.className="sheet reveal";
   pr.innerHTML='<div class="tag">Two charts · 合盘</div><div class="pair"><div><h2>How your patterns meet</h2><p class="sub" style="margin:0">Put your chart next to a partner\'s, a parent\'s or a friend\'s, and see where your two patterns rub.</p></div><span class="soon">Coming soon</span></div>'+
     '<div class="btns" style="margin-top:12px"><button class="btn2" type="button" disabled>Compare with someone · soon</button></div>';
-  out.appendChild(pr);
+  /* 相性（近日公開）は手帳の後ろへ（2026-11-29：買う場所の前に行き止まりを置かない） */
 
   /* ⑧ 手帳 */
   const rows=techo(r), m0=rows[0];
@@ -611,7 +611,7 @@ $("#f").addEventListener("submit",async e=>{
   const st=new Date(m0.start), stTxt=st.getUTCDate()+" "+MON[st.getUTCMonth()]+", "+((st.getUTCHours()%12)||12)+":"+String(st.getUTCMinutes()).padStart(2,"0")+(st.getUTCHours()<12?" am":" pm");
   const of=document.createElement("section"); of.className="offer reveal";
   of.innerHTML='<div class="tag" style="color:var(--kin)">Your 2027 notebook · 2027 手账</div><h3>Thirteen months with '+esc(t.name)+'</h3>'+
-    '<p class="lead2">Built from your own chart: which months your pattern tends to show up (★), which months your move is easiest (◎), one "if… then…" to try each month, and a question to look back with. Starts with January 2027, so you can use it straight away.</p>'+
+    '<p class="lead2">One planner with all 50 patterns. Turn to #'+t.n+' for yours: which months your pattern tends to show up (★), which months your move is easiest (◎), one "if… then…" to try each month, and a question to look back with. The other 49 pages are there for the people around you. Starts with January 2027, so you can use it straight away.</p>'+
     '<div class="glance" aria-label="Your 2027 at a glance">'+rows.map((x,i)=>{const dt=new Date(x.start); return '<div class="'+(x.watch?'w':(x.rel==="brake"?'p':''))+'">'+(i===0?'Jan':(i===12?'Jan ’28':MON[dt.getUTCMonth()]))+'<b>'+(x.watch?'★':(x.rel==="brake"?'◎':'·'))+'</b></div>';}).join('')+'</div>'+
     '<p class="legend">★ your pattern tends to show up more · ◎ the easiest month for your move. Each month starts at its solar term, not on the 1st.</p>'+
     '<div class="page"><span class="sample">SAMPLE</span>'+
@@ -623,8 +623,9 @@ $("#f").addEventListener("submit",async e=>{
       '<div class="tick"><span>I did it</span><span>Partly</span><span>Not this month — useful to know too</span></div><div class="lineout"></div>'+
     '</div>'+
     '<a class="buy" id="notify" href="'+NOTEBOOK_URL+'?wanted=true&amp;from=site-'+t.n+'" target="_blank" rel="noopener"><span>Get the 2027 planner — all 50 patterns, PDF</span><span class="price">'+NOTEBOOK_PRICE+'</span></a><p class="buy-note" id="notifynote">Instant download via Gumroad. Your page inside is pattern #'+t.n+'.</p>'+
-    '<div class="honest">Made for your chart by a fixed set of rules (no AI writing on the spot), checked by us. Ideas to try and questions to ask — not instructions, not predictions.</div>';
+    '<div class="honest">Written in advance for each of the 50 patterns by a fixed set of BaZi rules, with AI writing assistance, and checked by hand before release. Ideas to try and questions to ask — not instructions, not predictions.</div>';
   out.appendChild(of);
+  out.appendChild(pr);
   /* 手帳（Gumroad・2026-11-29 公開）：押された数を数えてから Gumroad へ */
   $("#notify").addEventListener("click",()=>{ sendEvent("notebook",{type:t.n,once:1}); });
 
